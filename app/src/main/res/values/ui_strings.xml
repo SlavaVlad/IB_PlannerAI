@@ -1,0 +1,36 @@
+<resources>
+    <string name="ui_planner">Planner</string>
+    <string name="ui_settings">Settings</string>
+    <string name="ui_request">What would you like to plan?</string>
+    <string name="ui_create">Create</string>
+    <string name="ui_confirm">Confirm</string>
+    <string name="ui_edit">Edit</string>
+    <string name="ui_cancel">Cancel</string>
+    <string name="ui_done">Done</string>
+    <string name="ui_new_event">New event</string>
+    <string name="ui_import">Choose model file</string>
+    <string name="ui_calendar">Choose calendar</string>
+    <string name="ui_voice">Hold to speak</string>
+    <string name="ui_listening">Listening…</string>
+    <string name="ui_title">Title</string>
+    <string name="ui_description">Description</string>
+    <string name="ui_date">Date</string>
+    <string name="ui_time">Time</string>
+    <string name="ui_minutes">Minutes</string>
+    <string name="ui_minutes_value">%1$d min</string>
+    <string name="ui_all_day">All day</string>
+    <string name="ui_no_date">Choose a date</string>
+    <string name="ui_no_time">Choose a time</string>
+    <string name="ui_review">Event</string>
+    <string name="ui_schedule">Daily schedule</string>
+    <string name="ui_morning">Start of day / wake-up</string>
+    <string name="ui_midday">Middle of day</string>
+    <string name="ui_evening">Evening</string>
+    <string name="ui_duration">Default duration</string>
+    <string name="ui_calendar_access">Calendar access</string>
+    <string name="ui_calendar_access_body">Allow calendar access to choose a calendar and save events.</string>
+    <string name="ui_allow">Continue</string>
+    <string name="ui_voice_permission_granted">Hold the button to speak.</string>
+    <string name="ui_voice_permission_denied">Microphone access denied.</string>
+    <string name="ui_default_calendar">Default calendar</string>
+</resources>

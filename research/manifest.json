@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "litert_lm": {
+    "repository": "https://github.com/google-ai-edge/LiteRT-LM.git",
+    "tag": "v0.20.0",
+    "commit": "95df4c2a932b4917ace66fcfef6c154e8d2a6699",
+    "bazel": "7.6.1",
+    "lfs_downloaded": true
+  },
+  "openjev": {
+    "repository": "AlexWortega/openjev",
+    "revision": "a20448012c213128955ca0c693e7c943865cab77",
+    "subfolder": "qwen3.5-0.8b-nli-v2s-long",
+    "labels": ["contradiction", "entailment", "neutral"],
+    "weights_downloaded": true
+  },
+  "reference_environment": {
+    "recommended_python": "3.13",
+    "dependency_status": "installed in WSL; FP32 CPU reference verified on 11 smoke forwards",
+    "python": "3.13.18",
+    "freeze": "/root/openjev-research/results/reference-freeze.txt",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.25.0",
+    "huggingface-hub": "2.5.0",
+    "safetensors": "0.8.0",
+    "numpy": "2.5.5"
+  },
+  "converter": {
+    "candidate": "litert-torch==0.10.0",
+    "status": "portable FP32 conversion succeeded; original graph has unsupported STABLEHLO IOTA/PAD; equivalent portable graph verified on 11 forwards",
+    "torch": "2.14.0+cpu",
+    "ai-edge-litert": "2.3.0",
+    "litert-converter": "0.5.0",
+    "litert-lm-builder": "0.20.0",
+    "freeze": "results/converter-freeze.txt"
+  },
+  "status": {
+    "baseline_android_build": "succeeded: Android aarch64 ELF CLI; incremental retry 2.920 seconds; device execution not tested",
+    "reference_inference": "FP32 CPU completed: 4 smoke cases, 11 forwards; results/reference-fp32.json",
+    "reference_quality": "smoke only; low absolute entailment on event/task; no calibrated confidence",
+    "export": "portable FP32 tflite >2 GB, int32 [1,58] inputs, float32 [1,3] output; 11 right-padded forwards match reference at atol=rtol=1e-4, max abs error 1.621246337890625e-05; standalone Interpreter only",
+    "native_patch": "Desktop ClassificationEngine: 11 pairs exact IDs, max error 1.621225634806933e-05. Android ARM64 CLI: 11 pairs exact IDs, max error 1.5258804931583825e-05; 8 invalid inputs rejected. APK Kotlin/JNI smoke PASS, logits [3.2012691,0.680667,-2.666166], load+forward 5.289076508 s. Custom LiteRT-LM classification extension; no classification litertlm bundle; planner unchanged",
+    "android_device": "ADB authorized: Nothing A065/Pong serial 9413e1e2, Android 16 API 36; CLI and probe APK execution verified on CPU/XNNPACK"
+  }
+}

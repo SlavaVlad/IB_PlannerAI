@@ -1,0 +1,36 @@
+<resources>
+    <string name="ui_planner">Планировщик</string>
+    <string name="ui_settings">Настройки</string>
+    <string name="ui_request">Что запланировать?</string>
+    <string name="ui_create">Создать</string>
+    <string name="ui_confirm">Подтвердить</string>
+    <string name="ui_edit">Изменить</string>
+    <string name="ui_cancel">Отмена</string>
+    <string name="ui_done">Готово</string>
+    <string name="ui_new_event">Новое событие</string>
+    <string name="ui_import">Выбрать файл модели</string>
+    <string name="ui_calendar">Выбрать календарь</string>
+    <string name="ui_voice">Удерживайте, чтобы говорить</string>
+    <string name="ui_listening">Говорите…</string>
+    <string name="ui_title">Название</string>
+    <string name="ui_description">Описание</string>
+    <string name="ui_date">Дата</string>
+    <string name="ui_time">Время</string>
+    <string name="ui_minutes">Минуты</string>
+    <string name="ui_minutes_value">%1$d мин</string>
+    <string name="ui_all_day">Весь день</string>
+    <string name="ui_no_date">Выберите дату</string>
+    <string name="ui_no_time">Выберите время</string>
+    <string name="ui_review">Событие</string>
+    <string name="ui_schedule">Распорядок дня</string>
+    <string name="ui_morning">Начало дня / подъём</string>
+    <string name="ui_midday">Середина дня</string>
+    <string name="ui_evening">Вечер</string>
+    <string name="ui_duration">Обычная длительность</string>
+    <string name="ui_calendar_access">Доступ к календарю</string>
+    <string name="ui_calendar_access_body">Разрешите доступ для выбора календаря и сохранения событий.</string>
+    <string name="ui_allow">Продолжить</string>
+    <string name="ui_voice_permission_granted">Удерживайте кнопку и говорите.</string>
+    <string name="ui_voice_permission_denied">Нет доступа к микрофону.</string>
+    <string name="ui_default_calendar">Календарь по умолчанию</string>
+</resources>
