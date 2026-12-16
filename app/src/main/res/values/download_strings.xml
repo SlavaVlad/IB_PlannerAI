@@ -1,0 +1,8 @@
+<resources>
+    <string name="download_title">Prepare the app</string>
+    <string name="download_body">Download 754 MiB once to process requests offline. Wi-Fi is recommended. Keep the app open while downloading. If interrupted, retry; completed files are kept.</string>
+    <string name="download_start">Download</string>
+    <string name="download_failed">Download failed. Check your connection and free space, then try again.</string>
+    <string name="download_space">Not enough storage to download the files.</string>
+    <string name="download_invalid">File verification failed.</string>
+</resources>

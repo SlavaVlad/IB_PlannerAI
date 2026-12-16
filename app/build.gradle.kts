@@ -13,14 +13,26 @@ android {
         applicationId = "com.npu.ibojevplanner"
         minSdk = 31
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("distribution") {
+            val signingDirectory = File(System.getProperty("user.home"), ".android/ib-planner-signing")
+            val configuredStore = System.getenv("PLANNER_KEYSTORE")
+            storeFile = configuredStore?.let { File(it) } ?: File(signingDirectory, "release.p12")
+            storePassword = System.getenv("PLANNER_STORE_PASSWORD")
+            keyAlias = "planner"
+            keyPassword = System.getenv("PLANNER_STORE_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("distribution")
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")

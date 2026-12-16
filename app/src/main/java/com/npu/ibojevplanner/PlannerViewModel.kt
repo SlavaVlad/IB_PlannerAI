@@ -30,6 +30,40 @@ class PlannerViewModel(private val analyzer: PlannerAnalyzer) : ViewModel() {
     var importing by mutableStateOf(false)
         private set
 
+    private var downloadJob: kotlinx.coroutines.Job? = null
+    var downloadProgress by mutableStateOf(0f)
+        private set
+    var downloading by mutableStateOf(false)
+        private set
+
+    fun downloadModel(context: android.content.Context) {
+        if (busy || importing || saving) return
+        importing = true
+        downloading = true
+        downloadProgress = 0f
+        message = null
+        downloadJob = viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    ModelDownloader(context).download { downloaded, total ->
+                        val fraction = downloaded.toFloat() / total
+                        withContext(Dispatchers.Main) { downloadProgress = fraction }
+                    }
+                }
+                assetsMissing = !ModelAssets(context).isInstalled()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                message = context.getString(R.string.download_failed)
+            } finally {
+                importing = false
+                downloading = false
+            }
+        }
+    }
+
+    fun cancelDownload() { downloadJob?.cancel() }
+
     fun importModel(context: android.content.Context, uri: android.net.Uri) {
         if (busy || importing || saving) return
         importing = true

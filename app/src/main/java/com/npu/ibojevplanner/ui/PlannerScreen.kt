@@ -21,7 +21,7 @@ import java.time.format.FormatStyle
 fun PlannerScreen(model: PlannerViewModel, onVoice: () -> Unit, onCalendar: (EventDraft) -> Unit,
     onImport: () -> Unit = {}, onChooseCalendar: (() -> Unit)? = null, calendarLabel: String? = null,
     onSettings: () -> Unit = {}, onVoiceRelease: () -> Unit = {}, onVoiceCancel: () -> Unit = {},
-    onCreate: () -> Unit = model::analyze, calendarReady: Boolean = true) {
+    onDownload: () -> Unit = {}, onCreate: () -> Unit = model::analyze, calendarReady: Boolean = true) {
     val draft = model.draft
     var editing by remember(draft == null) { mutableStateOf(false) }
     val context = LocalContext.current
@@ -38,11 +38,24 @@ fun PlannerScreen(model: PlannerViewModel, onVoice: () -> Unit, onCalendar: (Eve
             AppTextField(model.request, { model.request = it }, stringResource(R.string.ui_request),
                 enabled = !model.busy && !model.importing && !model.speechPending, minLines = 5)
             AppPrimaryButton(stringResource(R.string.ui_create), onCreate,
-                calendarReady && model.request.isNotBlank() && !model.busy && !model.importing && !model.speechPending)
+                calendarReady && !model.assetsMissing && model.request.isNotBlank() && !model.busy && !model.importing && !model.speechPending)
             AppHoldButton(stringResource(R.string.ui_voice), stringResource(R.string.ui_listening),
-                model.speechPending, calendarReady && !model.busy && !model.importing, onVoice, onVoiceRelease, onVoiceCancel)
+                model.speechPending, calendarReady && !model.assetsMissing && !model.busy && !model.importing, onVoice, onVoiceRelease, onVoiceCancel)
             if (model.busy || model.importing) LinearProgressIndicator(Modifier.fillMaxWidth())
-            if (model.assetsMissing) TextButton(onImport, enabled = !model.importing) { Text(stringResource(R.string.ui_import)) }
+            if (model.assetsMissing) {
+                AppCard {
+                    Text(stringResource(R.string.download_title), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.download_body))
+                    if (model.downloading) {
+                        LinearProgressIndicator(progress = { model.downloadProgress }, modifier = Modifier.fillMaxWidth())
+                        Text("${(model.downloadProgress * 100).toInt()}%")
+                        TextButton(model::cancelDownload) { Text(stringResource(R.string.ui_cancel)) }
+                    } else {
+                        AppPrimaryButton(stringResource(R.string.download_start), onDownload, calendarReady && !model.importing)
+                        TextButton(onImport, enabled = !model.importing && calendarReady) { Text(stringResource(R.string.ui_import)) }
+                    }
+                }
+            }
         } else {
             val errors = EventValidator.errors(draft, ZoneId.systemDefault())
             AppCard {

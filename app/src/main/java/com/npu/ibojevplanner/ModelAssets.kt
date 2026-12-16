@@ -62,8 +62,8 @@ class ModelAssets(private val context: Context) {
         val lock = Any()
         var active = false
             internal set
-        private data class Spec(val name: String, val size: Long, val sha: String)
-        private val specs = listOf(
+        internal data class Spec(val name: String, val size: Long, val sha: String)
+        internal val specs = listOf(
             Spec("model-int8-512.tflite", 770598048, "18c3f45607b4faa192aaf159d2a0a4c1e1d25a37404bb2960277d023804923cf"),
             Spec("tokenizer.json", 19989424, "d73c2c5f7aa0ed522c8d96ef3524739eb61e3c78e74839a2ce4a1c56ea340a20"),
         )

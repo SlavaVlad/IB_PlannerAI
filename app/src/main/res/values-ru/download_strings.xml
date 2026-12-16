@@ -1,0 +1,8 @@
+<resources>
+    <string name="download_title">Подготовка приложения</string>
+    <string name="download_body">Один раз скачайте 754 МиБ для работы без интернета. Рекомендуем Wi-Fi. Не закрывайте приложение во время загрузки. Если загрузка прервётся, повторите её; готовые файлы сохранятся.</string>
+    <string name="download_start">Скачать</string>
+    <string name="download_failed">Не удалось скачать файлы. Проверьте интернет и свободное место, затем повторите загрузку.</string>
+    <string name="download_space">Недостаточно места для загрузки файлов.</string>
+    <string name="download_invalid">Файл не прошёл проверку.</string>
+</resources>

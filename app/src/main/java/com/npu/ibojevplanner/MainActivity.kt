@@ -78,7 +78,8 @@ class MainActivity : ComponentActivity() {
                     onImport = { importer.launch(arrayOf("*/*")) },
                     onChooseCalendar = { chooseCalendar(!calendarReady) }, calendarLabel = selectedCalendar?.label,
                     onSettings = { settingsOpen = true }, onVoiceRelease = voice::release, onVoiceCancel = voice::cancel,
-                    onCreate = ::analyzeRequest, calendarReady = calendarReady)
+                    onCreate = ::analyzeRequest, calendarReady = calendarReady,
+                    onDownload = { model.downloadModel(applicationContext) })
                 if (permissionExplanation) AlertDialog(
                     onDismissRequest = { permissionExplanation = false },
                     title = { Text(androidx.compose.ui.res.stringResource(R.string.ui_calendar_access)) },
